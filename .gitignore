@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env*
+.local/
+data/
+*.sqlite*
+*.log
+.DS_Store
+electronics-lab-*.json
+.wrangler/
+.dev.vars*
+
+# Third-party product photos (kept locally, not redistributed)
+docs/reference/*.jpg

@@ -1,0 +1,1004 @@
+/* The scrolling lesson page, home and module map. */
+.lessonpage {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.lessonwork.wide {
+  display: grid;
+  /* The bench gets the larger share so its labels stay readable. */
+  grid-template-columns: minmax(0, 1fr) minmax(440px, 54%);
+  gap: 20px;
+  align-items: start;
+}
+.lessonflow {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.lessonhead {
+  display: contents;
+}
+.lessonhead > .meta,
+.lessonhead > .row {
+  margin: 0;
+}
+.lessonhead h1 {
+  margin: 0;
+  font-size: clamp(22px, 2.4vw, 30px);
+}
+.lessonhead > .meta {
+  justify-content: flex-start;
+  gap: 10px;
+}
+.lessonhead > .row:not(.meta) {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.lessonhead .nav {
+  gap: 8px;
+}
+.steps {
+  position: sticky;
+  top: var(--head, 74px);
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0;
+  background: var(--bg);
+  scrollbar-width: none;
+}
+.steps button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text-2);
+  font-size: 13px;
+}
+.steps button svg {
+  width: 16px;
+}
+.steps button.current {
+  background: var(--accent-soft);
+  border-color: var(--accent-line);
+  color: var(--text);
+}
+.lsec {
+  scroll-margin-top: calc(var(--head, 74px) + 64px);
+}
+.lsec > h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+}
+.lsec > h3 svg {
+  width: 18px;
+  color: var(--accent);
+}
+.see {
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text);
+  max-width: 62ch;
+}
+.hint {
+  color: var(--text-2);
+  font-size: 14px;
+}
+.safety {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--warn-soft);
+  border: 1px solid var(--warn-line);
+  color: var(--text);
+  font-weight: 560;
+}
+.safety svg {
+  flex-shrink: 0;
+  color: var(--warn);
+}
+.partchecks {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+.partcheck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.partcheck span:not(.pill) {
+  color: var(--muted);
+}
+.choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 10px 0;
+}
+.answer.right {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.answer.wrong {
+  border-color: var(--danger);
+  background: var(--danger-soft);
+}
+.answer:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.goals {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.goals li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-height: 32px;
+}
+.goals .box {
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--line);
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+.goals li.done {
+  color: var(--accent);
+}
+.goals li svg {
+  width: 20px;
+  flex-shrink: 0;
+}
+.faultparts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+.chip {
+  border-radius: 999px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  color: var(--text);
+}
+.chip.picked {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-line);
+}
+.chip.wrong {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.chip.right {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.prior.good svg {
+  width: 16px;
+  vertical-align: -3px;
+  color: var(--accent);
+}
+.capture {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 10px 0;
+}
+.trouble {
+  margin-top: 14px;
+}
+.pinned {
+  position: sticky;
+  /* Below the sticky section tabs. */
+  top: calc(var(--head, 74px) + 60px);
+  max-height: calc(100vh - var(--head, 74px) - 72px);
+  overflow: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pinnedtabs {
+  align-self: flex-start;
+}
+.lessonflow .livebench,
+.lessonflow .simulator {
+  margin-top: 12px;
+}
+
+/* Home */
+.continue {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+}
+.continue h2 {
+  margin: 4px 0 8px;
+}
+.continue .primary {
+  margin: 8px 0;
+}
+.tools {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 12px;
+}
+.tool {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  text-align: left;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--text);
+}
+.tool svg {
+  color: var(--accent);
+}
+.tool small {
+  color: var(--text-2);
+}
+
+/* Module map */
+.modules {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+}
+.module {
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.module h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.module p {
+  margin: 0;
+  color: var(--text-2);
+}
+.module ol {
+  margin: 4px 0;
+  padding-left: 20px;
+}
+.module li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+.module li .mins {
+  color: var(--text-2);
+  white-space: nowrap;
+}
+.module li .link {
+  text-align: left;
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.module li svg {
+  width: 15px;
+  color: var(--accent);
+}
+.module.skipped {
+  opacity: 0.8;
+}
+.module .scene-wrap svg.scene {
+  max-height: 150px;
+}
+.skipcheck {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+}
+.starts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.startcard {
+  max-width: 560px;
+}
+@media (max-width: 780px) {
+  .continue {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Meter and bench supply pictures for setup steps. */
+.instrument {
+  margin: 12px 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+}
+svg.circuit.meterface,
+svg.circuit.supplyface {
+  width: 100%;
+  height: auto;
+  max-height: none;
+}
+svg.circuit.meterface {
+  max-width: 290px;
+}
+svg.circuit.supplyface {
+  max-width: 440px;
+}
+.instrument figcaption {
+  color: var(--muted);
+  font-size: 0.9rem;
+  max-width: 46ch;
+  text-align: center;
+}
+svg.circuit.wireboard {
+  width: 100%;
+  height: auto;
+  max-height: none;
+  max-width: 520px;
+}
+
+/* Current course: the aim under the title, videos, outside simulators. */
+.lessonhead .aim {
+  margin: 4px 0 0;
+  color: var(--text-2);
+  max-width: 68ch;
+}
+.video {
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+}
+.video iframe,
+.video .videostart {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+}
+.video .videostart {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.video .videostart svg {
+  width: 28px;
+  height: 28px;
+  color: var(--accent);
+}
+.video figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+}
+.video figcaption span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.video figcaption small {
+  color: var(--muted);
+}
+.video figcaption .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.video figcaption .link svg {
+  width: 14px;
+}
+.watchfor {
+  margin: 0 0 16px;
+  padding-left: 20px;
+  color: var(--text-2);
+}
+.watchfor li + li {
+  margin-top: 4px;
+}
+.seerow {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.seerow .see {
+  flex: 1 1 280px;
+}
+.example,
+.later {
+  max-width: 68ch;
+  color: var(--text-2);
+}
+.extsim {
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 10px;
+  border: 1px solid var(--info);
+  background: var(--info-soft);
+}
+.extsim .row {
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.extsim .secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.extsim .secondary svg {
+  width: 14px;
+}
+.extsim p {
+  margin: 8px 0 0;
+}
+.extsim .falstad {
+  display: block;
+  width: 100%;
+  height: 440px;
+  margin-top: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.extsim button.falstad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 120px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  color: inherit;
+}
+.extsim button.falstad svg {
+  width: 18px;
+}
+.wokwisteps {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  line-height: 1.5;
+}
+.wokwicopy {
+  justify-content: flex-start !important;
+  margin-top: 10px;
+}
+.wokwicopy button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.wokwicopy svg {
+  width: 14px;
+}
+
+/* Understand: the scene beside the explanation. */
+.understand .seerow {
+  align-items: flex-start;
+}
+.understand .scene-wrap {
+  flex: 0 1 380px;
+}
+.explain {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.explain .see {
+  margin-top: 0;
+}
+
+/* Optional demo videos: one closed row until opened. */
+.demo {
+  margin-top: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0 14px;
+  background: var(--surface-2);
+}
+.demo > summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+}
+.demo > summary svg {
+  width: 20px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+.demo > summary span {
+  display: flex;
+  flex-direction: column;
+}
+.demo > summary small {
+  color: var(--text-2);
+}
+.demo[open] {
+  padding-bottom: 14px;
+}
+.demo h4 {
+  margin: 4px 0 6px;
+}
+.demo .video {
+  max-width: 720px;
+  background: var(--surface);
+}
+.moredemo > summary {
+  margin-bottom: 10px;
+}
+.checkgroup h4 {
+  margin: 12px 0 4px;
+}
+.checkgroup ul {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-width: 68ch;
+}
+.demo > summary .chev {
+  margin-left: auto;
+  transition: transform 0.15s;
+  color: var(--text-2);
+}
+.demo[open] > summary .chev {
+  transform: rotate(180deg);
+}
+.demo > summary::-webkit-details-marker {
+  display: none;
+}
+.checklist {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 4px 24px;
+  margin: 8px 0 4px;
+}
+.partchecks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: baseline;
+  color: var(--text-2);
+}
+
+/* Guided bench (BenchGuide.tsx): one action per step, big text, a picture. */
+.bigidea {
+  font-size: 1.3rem;
+  line-height: 1.4;
+  font-weight: 650;
+  margin: 0 0 14px;
+  color: var(--text);
+}
+.understand details.more {
+  margin-top: 14px;
+}
+.understand details.more p {
+  color: var(--text-2);
+}
+.bguide {
+  display: grid;
+  gap: 18px;
+  scroll-margin-top: calc(var(--head, 74px) + 70px);
+}
+.bguide .bghead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+}
+.bguide .where {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-weight: 650;
+}
+.bguide .where small {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.bguide .where svg {
+  width: 15px;
+  height: 15px;
+}
+.bguide .phases {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.bguide .phases li {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px 6px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.92rem;
+  white-space: nowrap;
+}
+.bguide .phases li span,
+.bguide .phases li svg {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.bguide .phases li svg {
+  padding: 4px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.bguide .phases li.now {
+  border-color: var(--accent-line);
+  background: var(--accent-soft);
+  color: var(--accent-ink-2);
+  font-weight: 650;
+}
+.bguide .phases li.now span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.bguide .bgcard {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface-2);
+  padding: 26px 28px;
+  display: grid;
+  gap: 14px;
+}
+.bguide .bgcard h2 {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.bguide .bgcard label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+}
+.bguide .bgcard textarea {
+  min-height: 84px;
+}
+.bguide .stepcard {
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
+  align-items: start;
+  gap: 32px;
+}
+.bguide .stepmain {
+  display: grid;
+  gap: 18px;
+  align-content: start;
+}
+.bguide .stepmeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.bguide .stepmeta b {
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+}
+.bguide .steptext {
+  display: grid;
+  gap: 10px;
+}
+.bguide .steptext p {
+  margin: 0;
+}
+.bguide .do {
+  font-size: 1.05rem;
+  line-height: 1.5;
+  font-weight: 560;
+}
+.bguide .do.dobig {
+  font-size: 1.45rem;
+  line-height: 1.4;
+  font-weight: 650;
+}
+.bguide .see {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent-ink-2);
+  line-height: 1.45;
+}
+.bguide .why {
+  color: var(--text-2);
+  line-height: 1.5;
+}
+.bguide .why::before {
+  content: "Why: ";
+  font-weight: 650;
+  color: var(--muted);
+}
+.bguide .partslist {
+  margin: 0;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+.bguide .stepshot .instrument {
+  margin: 0;
+}
+.bguide .stepshot svg.circuit,
+.bguide .measure svg.circuit {
+  width: 100%;
+  height: auto;
+  max-height: 520px;
+}
+.bguide .measure {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: m;
+  display: grid;
+  gap: 16px;
+}
+.bguide .measure > li {
+  counter-increment: m;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) minmax(0, 300px);
+  gap: 16px;
+  align-items: start;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+.bguide .measure > li::before {
+  content: counter(m);
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 700;
+}
+.bguide .measure > li > .instrument {
+  margin: 0;
+}
+.bguide .measure > li:not(:has(.instrument)) {
+  grid-template-columns: 34px minmax(0, 1fr);
+}
+.bguide .readingrow {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.bguide .readingrow input {
+  width: 140px;
+  font-size: 1.1rem;
+}
+.bguide .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: space-between;
+}
+.bguide .actions button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  white-space: nowrap;
+}
+.bguide .link {
+  text-align: left;
+}
+.bguide .allsteps > .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.bguide .allsteps svg {
+  width: 17px;
+  height: 17px;
+}
+.bguide .allsteps svg.open {
+  transform: rotate(180deg);
+}
+.bguide .steplist {
+  margin-top: 12px;
+  display: grid;
+  gap: 16px;
+  columns: 2 320px;
+}
+.bguide .steplist h4 {
+  margin: 0 0 6px;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.bguide .steplist ol {
+  margin: 0;
+  padding-left: 26px;
+  display: grid;
+  gap: 4px;
+}
+.bguide .steplist li.done .link {
+  color: var(--muted);
+}
+.bguide .steplist li.now .link {
+  font-weight: 700;
+  color: var(--accent);
+}
+.bguide .steplist .link {
+  font-weight: 450;
+  line-height: 1.4;
+}
+@media (max-width: 860px) {
+  .bguide .stepcard {
+    grid-template-columns: 1fr;
+  }
+  .bguide .measure > li {
+    grid-template-columns: 34px minmax(0, 1fr);
+  }
+  .bguide .measure > li > .instrument {
+    grid-column: 2;
+  }
+  .bguide .bgcard {
+    padding: 20px;
+  }
+}
+.bguide .stepcard:has(.stepshot:empty) {
+  grid-template-columns: minmax(0, 1fr);
+}
+.bguide .stepshot:empty {
+  display: none;
+}
+.bguide .actions .primary {
+  flex: 0 1 auto;
+  min-width: 240px;
+  justify-content: center;
+}
+.bguide .readingrow {
+  justify-content: flex-start;
+}
+.bguide .readingrow .primary {
+  margin-left: auto;
+}
+.bguide .instrument {
+  border-top: 0;
+  padding: 0;
+}
+@media (max-width: 860px) {
+  /* Phones: the picture comes before the buttons, so you see it first. */
+  .bguide .stepcard {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+  .bguide .stepcard .stepmain {
+    display: contents;
+  }
+  .bguide .stepcard .stepshot {
+    order: 1;
+  }
+  .bguide .stepcard .actions {
+    order: 2;
+    margin-top: 0;
+  }
+  .bguide .actions .primary {
+    flex: 1;
+    min-width: 0;
+  }
+}
+.bguide details.stophere {
+  margin-top: 6px;
+}
+.bguide details.stophere > summary {
+  font-weight: 600;
+  color: var(--text-2);
+}
+.bguide details.stophere .measure {
+  margin-top: 10px;
+}
+.bguide details.stophere .measure > li {
+  padding: 10px 0;
+}
+.bguide .bgcard > details {
+  margin: 0;
+}
+
+/* Tutor handoffs inside the guided bench */
+.bguide .askrow {
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.bguide .askrow button,
+.bguide .asklink {
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+/* The reading card is cream in both themes: keep its link dark enough. */
+.bguide .focusResult .link {
+  color: #0b5e50;
+}
+.bguide .askrow svg {
+  width: 15px;
+  height: 15px;
+}
+.bguide .asklink {
+  align-self: flex-start;
+  justify-content: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
+.bguide .askrow .link svg,
+.bguide .asklink svg {
+  width: 15px;
+  height: 15px;
+}

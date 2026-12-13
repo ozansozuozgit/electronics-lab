@@ -1,0 +1,562 @@
+/* Module and lesson pictures. Colors come from the theme tokens. */
+.scene-wrap {
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 8px;
+}
+.scene-wrap svg.scene {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  flex-shrink: 1;
+}
+.sc-label {
+  font: 500 11px var(--mono);
+  fill: var(--text-2);
+}
+.sc-zero {
+  font: 600 11px var(--mono);
+  fill: var(--info);
+}
+.sc-volts {
+  font: 700 12px var(--mono);
+  fill: var(--text);
+}
+.sc-small {
+  font-size: 10px;
+}
+.sc-sign {
+  font: 700 12px var(--mono);
+  fill: #fff;
+}
+.sc-wire {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-flow {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1 13;
+  animation: sc-flow 1.1s linear infinite;
+}
+.sc-slow {
+  animation-duration: 2.4s;
+}
+.sc-tap1 {
+  animation-duration: 1.8s;
+}
+.sc-tap2 {
+  animation-duration: 0.6s;
+}
+@keyframes sc-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+.sc-ground-path {
+  fill: none;
+  stroke: var(--info);
+  stroke-width: 5;
+  opacity: 0.35;
+}
+.sc-cell {
+  fill: #2f6b4f;
+  stroke: #1d4734;
+}
+.sc-cap {
+  fill: #c9c9c9;
+}
+.sc-res {
+  fill: #d8c196;
+  stroke: #9c845a;
+}
+.sc-hot {
+  animation: sc-hot 2.4s ease-in-out infinite alternate;
+}
+@keyframes sc-hot {
+  to {
+    fill: #e2553a;
+    stroke: #ff9a6b;
+  }
+}
+.sc-smoke circle {
+  fill: var(--muted);
+  opacity: 0;
+  animation: sc-smoke 2.4s ease-out infinite;
+}
+.sc-smoke circle:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.sc-smoke circle:nth-child(3) {
+  animation-delay: 1.2s;
+}
+@keyframes sc-smoke {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  40% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+}
+.sc-led {
+  fill: #6b2a2a;
+  stroke: #a33;
+}
+.sc-lit {
+  fill: #ff4d4d;
+}
+.sc-burnt {
+  fill: #2a2222;
+  stroke: #555;
+}
+.sc-rim {
+  fill: #888;
+}
+.sc-glow {
+  fill: #ff4d4d;
+  opacity: 0.18;
+  animation: sc-pulse 2s ease-in-out infinite alternate;
+}
+@keyframes sc-pulse {
+  to {
+    opacity: 0.32;
+  }
+}
+.sc-supply,
+.sc-box {
+  fill: var(--raised);
+  stroke: var(--line);
+  stroke-width: 2;
+}
+.sc-dot {
+  fill: var(--text);
+}
+.sc-tag {
+  fill: var(--accent-soft);
+  stroke: var(--accent-line);
+}
+.sc-chip,
+.sc-chipbody {
+  fill: #222;
+  stroke: #555;
+}
+.sc-channel {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-dasharray: 6 6;
+  animation: sc-open 3s steps(1) infinite;
+}
+@keyframes sc-open {
+  50% {
+    stroke-dasharray: none;
+  }
+}
+.sc-gate-pulse {
+  fill: none;
+  stroke: var(--warn);
+  stroke-width: 3;
+  opacity: 0;
+  animation: sc-gate 3s steps(1) infinite;
+}
+@keyframes sc-gate {
+  50% {
+    opacity: 1;
+  }
+}
+.sc-motor {
+  fill: #9aa4ad;
+  stroke: #5f6870;
+  stroke-width: 2;
+}
+.sc-shaft {
+  fill: #ddd;
+}
+.sc-spin {
+  animation: sc-spin 1s linear infinite;
+}
+@keyframes sc-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.sc-switch {
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sc-coil {
+  fill: none;
+  stroke: #c98a3a;
+  stroke-width: 3;
+}
+.sc-spike {
+  fill: none;
+  stroke: var(--danger);
+  stroke-width: 3;
+  opacity: 0;
+  animation: sc-spike 2.4s steps(1) infinite;
+}
+@keyframes sc-spike {
+  60% {
+    opacity: 1;
+  }
+  75% {
+    opacity: 0;
+  }
+}
+.sc-diode {
+  fill: var(--text);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+.sc-fuse {
+  fill: #e8e4d8;
+  stroke: #999;
+}
+.sc-fuse-wire {
+  stroke: #777;
+  stroke-width: 2;
+}
+.sc-board,
+.sc-pcb {
+  fill: #1f5a3a;
+  stroke: #14402a;
+}
+.sc-housing {
+  fill: #ececec;
+  stroke: #aaa;
+}
+.sc-pin {
+  fill: #d4af37;
+}
+.sc-loose {
+  transform: translateX(10px);
+  animation: sc-wiggle 1.2s ease-in-out infinite alternate;
+}
+@keyframes sc-wiggle {
+  to {
+    transform: translateX(4px);
+  }
+}
+.sc-gap {
+  stroke: var(--danger);
+  stroke-width: 4;
+}
+.sc-pad {
+  fill: #d9a441;
+}
+.sc-lead {
+  fill: #bbb;
+}
+.sc-fillet {
+  fill: #cfd4d8;
+  opacity: 0;
+  animation: sc-fill 3s ease-in infinite;
+}
+@keyframes sc-fill {
+  40% {
+    opacity: 0;
+  }
+  70%,
+  100% {
+    opacity: 1;
+  }
+}
+.sc-iron {
+  stroke: #555;
+  stroke-width: 10;
+  stroke-linecap: round;
+}
+.sc-tip {
+  stroke: #e2553a;
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+.sc-solder {
+  stroke: #cfd4d8;
+  stroke-width: 3;
+  stroke-dasharray: 160;
+  animation: sc-feed 3s ease-in infinite;
+}
+@keyframes sc-feed {
+  0%,
+  30% {
+    stroke-dashoffset: 30;
+  }
+  70%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.sc-pinhead {
+  fill: #c9a33b;
+}
+.sc-pinname {
+  font: 700 11px var(--mono);
+  fill: var(--text);
+}
+.sc-probe-red,
+.sc-probe-black {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.sc-probe-red {
+  stroke: #d63b3b;
+}
+.sc-probe-black {
+  stroke: #ccc;
+}
+:root[data-theme="light"] .sc-probe-black {
+  stroke: #222;
+}
+:root[data-theme="light"] .sc-solder {
+  stroke: #9ea6ad;
+}
+:root[data-theme="light"] .sc-fillet {
+  fill: #b9c0c6;
+}
+.sc-walk {
+  animation: sc-walk 4.5s steps(1) infinite;
+}
+@keyframes sc-walk {
+  33% {
+    transform: translateX(80px);
+  }
+  66% {
+    transform: translateX(160px);
+  }
+}
+.sc-meterbody {
+  fill: #e0b52c;
+  stroke: #9c7c14;
+}
+.sc-screen {
+  fill: #b9c6a5;
+}
+.sc-screen + .sc-volts {
+  fill: #1d2416;
+}
+.sc-jack {
+  fill: #222;
+}
+.sc-redjack {
+  stroke: #d63b3b;
+  stroke-width: 2;
+}
+.sc-display {
+  fill: #141414;
+  stroke: #333;
+}
+.sc-seg {
+  font: 700 13px var(--mono);
+  fill: #ff5a3c;
+}
+.sc-seg-a {
+  fill: #ffb02e;
+}
+.sc-cc {
+  fill: #ff4d3a;
+  stroke: #7a1d12;
+  animation: sc-cc 2.4s steps(1) infinite;
+}
+@keyframes sc-cc {
+  50% {
+    fill: #3a1d18;
+  }
+}
+.sc-knob {
+  fill: #2a2a2a;
+  stroke: #666;
+  stroke-width: 2;
+}
+.sc-knob-mark {
+  stroke: #ddd;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+.sc-outbtn {
+  fill: #3a3a3a;
+  stroke: #777;
+}
+.sc-term {
+  fill: #222;
+  stroke: #888;
+  stroke-width: 2;
+}
+.sc-term-red {
+  fill: #b3261e;
+}
+.sc-oncell {
+  fill: #f4fff8;
+}
+.sc-divide {
+  stroke: var(--line);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 4;
+}
+.sc-plate {
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.sc-leader {
+  stroke: var(--muted);
+  stroke-width: 1;
+}
+.sc-chippin {
+  fill: #9aa0a6;
+}
+.sc-plot {
+  fill: var(--surface);
+  stroke: var(--line);
+}
+.sc-trace {
+  fill: none;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 240;
+  animation: sc-sweep 3.2s linear infinite;
+}
+.sc-trace-bad {
+  stroke: var(--danger);
+}
+.sc-trace-good {
+  stroke: var(--accent);
+}
+@keyframes sc-sweep {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  60%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+.sc-busname {
+  font: 700 12px var(--mono);
+  fill: var(--text);
+}
+.sc-boxtext {
+  font: 600 10px var(--mono);
+  fill: var(--text);
+}
+.sc-thin {
+  stroke-width: 2;
+}
+.sc-bus {
+  fill: none;
+  stroke: var(--muted);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-joint {
+  fill: #c7ccd1;
+  stroke: #868e96;
+  stroke-width: 1.5;
+}
+.sc-cold {
+  fill: #8f938c;
+  stroke: #5f635d;
+}
+.sc-pinlead {
+  fill: #b8bec4;
+  stroke: #6f777e;
+  stroke-width: 1;
+}
+.sc-label.sc-good,
+.sc-label.sc-bad {
+  font-weight: 700;
+}
+.sc-good {
+  fill: var(--accent);
+}
+.sc-bad {
+  fill: var(--danger);
+}
+.sc-node {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-n1 {
+  stroke: #d63b3b;
+}
+.sc-n2 {
+  stroke: #e08a1e;
+}
+.sc-n3 {
+  stroke: #3d7fd6;
+}
+.sc-tint {
+  stroke-width: 1.5;
+}
+.sc-tint.sc-n1 {
+  fill: #d63b3b33;
+}
+.sc-tint.sc-n2 {
+  fill: #e08a1e40;
+}
+.sc-tint.sc-n3 {
+  fill: #3d7fd633;
+}
+.sc-bb {
+  fill: #efeadf;
+  stroke: #c9bfa8;
+  stroke-width: 1.5;
+}
+.sc-hole {
+  fill: #6b6455;
+}
+.sc-bbtext {
+  font: 600 10px var(--mono);
+  fill: #3a352b;
+}
+.sc-legs {
+  fill: none;
+  stroke: #8a9096;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-wrap svg.scene * {
+    animation: none !important;
+  }
+  .sc-fillet,
+  .sc-spike,
+  .sc-gate-pulse {
+    opacity: 1;
+  }
+}
+/* Schematic symbols: drawn in the text colour, wires keep their node colour. */
+.sc-sym {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sc-sym-thick {
+  stroke-width: 4;
+}
+.sc-sym-fill {
+  fill: var(--text);
+}
+.sc-symtext {
+  fill: var(--text);
+}

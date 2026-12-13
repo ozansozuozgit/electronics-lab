@@ -1,0 +1,244 @@
+/* Break it, Power check, Soldering, Robot map, Part identifier. */
+.toolgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 16px;
+  align-items: start;
+  margin-bottom: 20px;
+}
+.toolgrid > .panel {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.row.two {
+  gap: 12px;
+}
+.row.two label {
+  flex: 1;
+}
+.loadlist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.load {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.load span small {
+  display: block;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 12px;
+}
+.load b {
+  min-width: 24px;
+  text-align: center;
+  font-family: var(--mono);
+}
+.budget {
+  position: relative;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--surface-2);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+.budget .run,
+.budget .peak {
+  position: absolute;
+  inset: 0 auto 0 0;
+}
+.budget .peak {
+  background: var(--warn-soft);
+  border-right: 2px solid var(--warn);
+}
+.budget .run {
+  background: var(--accent);
+  opacity: 0.8;
+}
+.budget .limit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: var(--text);
+}
+.legend {
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 13px;
+  font-family: var(--mono);
+  justify-content: flex-start;
+}
+.legend i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  vertical-align: -1px;
+}
+.legend i.run {
+  background: var(--accent);
+}
+.legend i.peak {
+  background: var(--warn);
+}
+.legend i.limit {
+  background: var(--text);
+  width: 3px;
+}
+.findings {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.findings li {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+.findings li svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.findings .ok svg {
+  color: var(--accent);
+}
+.findings .warn {
+  background: var(--warn-soft);
+  border-color: var(--warn-line);
+}
+.findings .warn svg {
+  color: var(--warn);
+}
+.findings .stop {
+  background: var(--danger-soft);
+  border-color: var(--danger);
+}
+.findings .stop svg {
+  color: var(--danger);
+}
+/* Part identifier */
+.candidates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.candhead {
+  text-align: left;
+  width: 100%;
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+  cursor: pointer;
+}
+.candhead h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+}
+@media (max-width: 900px) {
+  .toolgrid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Build log */
+.log {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+  margin: 16px 0;
+}
+.logentry,
+.logedit {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.logedit {
+  margin: 12px 0;
+  max-width: 720px;
+}
+.logentry h2 {
+  margin: 0;
+  font-size: 19px;
+}
+.logentry > .row {
+  justify-content: space-between;
+}
+.logphoto {
+  width: 100%;
+  max-height: 260px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+.checks {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.check {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+.check input {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+}
+.photoin {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  align-self: flex-start;
+  padding: 0 14px;
+  min-height: 44px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: 0;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  min-height: 36px;
+}
+.brief {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 12px 0;
+  max-width: 720px;
+}
+.brief summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 650;
+  cursor: pointer;
+  min-height: 44px;
+}
+.brief[open] summary {
+  margin-bottom: 4px;
+}

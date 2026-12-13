@@ -1,0 +1,42 @@
+[
+  [
+    "After work",
+    "I have 12 minutes between meetings. I prefer one result today. I skim setup and may stop halfway when a step has several actions."
+  ],
+  [
+    "Units first",
+    "I understand SI prefixes in theory. On the manual meter I have confused the range with the reading. I may type 0.94 under Ω or a lone 1."
+  ],
+  [
+    "Visual builder",
+    "I understand a drawing before a paragraph. I sometimes connect parts by how close they look. The middle junction, breadboard trench and band orientation are unfamiliar."
+  ],
+  [
+    "AI delegator",
+    "I want AI to do the arithmetic. I can copy the displayed value and pass a multiple choice quiz without being able to diagnose a different circuit."
+  ],
+  [
+    "Skeptical reviewer",
+    "I ask whether a number is nominal, measured or modeled. A result outside a neat range makes me question the lesson before I question the device."
+  ],
+  [
+    "Hands busy",
+    "My phone is next to the bench. I have both hands on probes. I may swap the clamps twice or lose the first reading while changing tabs."
+  ],
+  [
+    "Inventor in a hurry",
+    "I want to make the plant monitor now. I will jump to the interesting application and miss a prerequisite if I cannot see why it matters."
+  ],
+  [
+    "Uncertain parts",
+    "My drawers do not match the labels. I can find resistors, but cannot confirm every diode, switch or sensor. I will pause rather than assume an identity."
+  ],
+  [
+    "Returning learner",
+    "I finished the LED lesson a few weeks ago. I remember a 2.41 V reading but forget what it was relative to. I may need a short refresh after a wrong answer."
+  ],
+  [
+    "Fault chaser",
+    "I like debugging. I will deliberately try open and short faults virtually, record awkward readings and ask exactly which observation rules out which failure."
+  ]
+]

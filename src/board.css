@@ -1,0 +1,223 @@
+.wiring {
+  min-width: 0;
+  max-width: 490px;
+  margin: auto;
+  width: 100%;
+  color: #193641;
+}
+.viewbar {
+  display: flex;
+  gap: 3px;
+  background: #ecf2f4;
+  padding: 4px;
+  border-radius: 11px;
+  margin: 0 0 10px;
+}
+.viewbar button {
+  flex: 1;
+  padding: 8px 3px;
+  min-height: 36px;
+  border-radius: 8px;
+  font-size: 14px;
+}
+.viewbar button[aria-pressed="true"] {
+  color: var(--dark);
+  background: white;
+  box-shadow:
+    0 0 0 1px #d6e4e7,
+    0 1px 3px #14305012;
+}
+.wiring .bread {
+  background: #f8fbfc;
+  border-radius: 14px;
+  border: 1px solid #dce7ea;
+  max-height: 405px;
+  touch-action: manipulation;
+}
+.socket {
+  cursor: pointer;
+  outline: none;
+}
+.socket:hover rect,
+.socket:focus-visible rect {
+  fill: #12887525;
+  stroke: #096159;
+  stroke-width: 2;
+}
+.tools {
+  margin: 8px 0 2px;
+  min-height: 34px;
+}
+.reason {
+  margin-top: 12px;
+}
+.reason p {
+  margin: 3px 0 0;
+  line-height: 1.48;
+}
+.coach {
+  padding: 12px 14px;
+  background: #e6f5f0;
+  border-radius: 11px;
+  color: #07574f;
+  font-size: 14px;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+.coach .link {
+  display: flex;
+  margin-top: 6px;
+}
+.guided .wiring,
+.simulator .wiring {
+  padding: 16px 18px;
+}
+.guided .simulator .wiring {
+  padding-bottom: 0;
+}
+.grid.guided.embedded {
+  display: block;
+}
+.onboard {
+  display: grid;
+  grid-template-columns: minmax(280px, 1fr) minmax(320px, 1.13fr);
+  column-gap: clamp(20px, 4vw, 64px);
+  align-items: start;
+  grid-auto-rows: min-content;
+  scroll-margin-top: 12px;
+}
+.onboard > * {
+  grid-column: 1;
+  min-width: 0;
+}
+.onboard > .wiring {
+  grid-column: 2;
+  grid-row: 1/30;
+  padding: 0;
+  margin: 0 auto;
+  position: sticky;
+  top: 12px;
+}
+.onboard h2 {
+  margin: 6px 0;
+}
+.onboard p {
+  margin: 4px 0 10px;
+}
+.onboard h3 {
+  margin-bottom: 12px;
+}
+.onboard .actions .primary {
+  flex: 1;
+}
+.onboard .step small,
+.versionTag {
+  color: #006658;
+  background: var(--mint);
+  padding: 4px 12px;
+  border-radius: 30px;
+}
+.focusResult {
+  color: #804300;
+  background: #fff4e3;
+  padding: 14px;
+  border-radius: 12px;
+  margin: 6px 0 10px;
+}
+.focusResult strong {
+  display: block;
+  font-size: 19px;
+}
+.focusResult p {
+  color: inherit;
+}
+@media (max-width: 780px) {
+  .onboard {
+    display: block;
+    padding: 14px 16px;
+  }
+  .onboard > .wiring {
+    position: static;
+  }
+  .onboard h3 {
+    display: none;
+  }
+  .onboard .actions {
+    position: sticky;
+    bottom: 0;
+    padding: 8px 0;
+    background: white;
+    z-index: 1;
+    margin-top: 4px;
+  }
+  .onboard .segments {
+    margin: 6px 0 10px;
+  }
+  .onboard .wiring .bread {
+    max-height: 330px;
+  }
+  .onboard .viewbar {
+    margin: 5px 0;
+  }
+  .onboard .viewbar button {
+    min-height: 32px;
+    padding: 4px;
+  }
+  .onboard .tools {
+    margin: 0;
+  }
+  .onboard .reason {
+    margin: 8px 0 0;
+  }
+  .onboard .reason p {
+    margin-bottom: 0;
+  }
+}
+
+.bb-pick {
+  fill: transparent;
+  stroke: transparent;
+  stroke-width: 3;
+  cursor: pointer;
+  outline: none;
+}
+.bb-pick:focus-visible {
+  stroke: #6cb8ff;
+}
+.bb-pick.chosen {
+  fill: #6cb8ff22;
+  stroke: #2f80d1;
+  stroke-dasharray: 6 4;
+}
+.bb-key {
+  margin: 10px 0 0;
+  text-align: left;
+}
+.bb-key summary {
+  cursor: pointer;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+}
+.bb-key ul {
+  list-style: none;
+  padding: 0;
+  margin: 6px 0 0;
+  display: grid;
+  gap: 6px;
+}
+.bb-key li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.bb-key svg.bb-keyicon {
+  width: 48px;
+  height: 44px;
+  flex: none;
+  margin: 0;
+  background: #e6edef;
+  border-radius: 8px;
+}

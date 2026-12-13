@@ -1,0 +1,688 @@
+/* The live bench sits on a dark work surface so glow, heat and push colors read clearly. */
+.livebench {
+  --lb-bg: #15191e;
+  --lb-panel: #1d232a;
+  --lb-line: #2c353f;
+  --lb-ink: #e8edf2;
+  --lb-dim: #9aa7b4;
+  --lb-mono: var(--mono);
+  background: var(--lb-bg);
+  color: var(--lb-ink);
+  border-radius: 16px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.livebench h3,
+.livebench h4 {
+  margin: 0;
+  color: var(--lb-ink);
+  font-size: 17px;
+}
+.lb-toolbar,
+.lb-panelhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.lb-tools {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.lb-tool,
+.lb-action,
+.lb-switch button {
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--lb-line);
+  background: var(--lb-panel);
+  color: var(--lb-ink);
+  font: inherit;
+  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.lb-tool svg {
+  width: 18px;
+  height: 18px;
+}
+.lb-tool.on {
+  border-color: #3a7d4a;
+  color: #8ff0a4;
+}
+.lb-tool:focus-visible,
+.lb-action:focus-visible,
+.lb-switch button:focus-visible,
+.lb-warning:focus-visible,
+.lb-body:focus-visible {
+  outline: 3px solid #6cb8ff;
+  outline-offset: 2px;
+}
+.lb-warnings {
+  display: grid;
+  gap: 6px;
+  min-height: 0;
+}
+.lb-warning {
+  text-align: left;
+  border: 0;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  min-height: 44px;
+  cursor: pointer;
+}
+.lb-warning.danger {
+  background: #8f1f1a;
+}
+.lb-warning.warn {
+  background: #7a4c0c;
+}
+.lb-warning.info {
+  background: #23405f;
+}
+.livebench .lb-stage {
+  max-height: 70vh;
+  margin: 0;
+}
+.lb-stage {
+  width: 100%;
+  height: auto;
+  display: block;
+  background:
+    radial-gradient(circle at 1px 1px, #ffffff10 1px, transparent 1.5px) 0 0 /
+      20px 20px,
+    #101418;
+  border-radius: 12px;
+  touch-action: none;
+  user-select: none;
+}
+.lb-lead {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.lb-lead.strip {
+  stroke-width: 9;
+  stroke-linecap: butt;
+  opacity: 0.55;
+}
+.lb-lead.gone {
+  stroke: #4b5560;
+  stroke-dasharray: 3 8;
+  stroke-width: 3;
+}
+.lb-dots path {
+  fill: none;
+  stroke: #fff6c8;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 16;
+  opacity: 0.9;
+}
+.lb-dots path.idle {
+  opacity: 0;
+}
+.lb-dots.still path {
+  opacity: 0.5;
+}
+.lb-arrow {
+  fill: none;
+  stroke: #fff6c8;
+  stroke-width: 3;
+}
+.lb-point circle {
+  stroke: #0b0e11;
+  stroke-width: 2;
+}
+.lb-pointnames text,
+.lb-tag,
+.lb-small {
+  fill: var(--lb-dim);
+  font-size: 16px;
+  font-weight: 600;
+}
+.lb-tag {
+  fill: #cfd8e1;
+  font-family: var(--lb-mono);
+  font-size: 16px;
+}
+.lb-tiny {
+  fill: #ff8a80;
+  font-size: 10px;
+  font-weight: 700;
+}
+.lb-body {
+  cursor: pointer;
+  outline: none;
+}
+.lb-body .hit,
+.lb-body .hitline {
+  fill: transparent;
+}
+.lb-body .ring {
+  fill: none;
+  stroke: #6cb8ff;
+  stroke-width: 2.5;
+  stroke-dasharray: 6 4;
+}
+.lb-body.removed {
+  opacity: 0.35;
+}
+.lb-resistor {
+  fill: #d8c49c;
+  stroke: #8d7650;
+  stroke-width: 1.5;
+}
+.lb-resistor.pot {
+  fill: #3e6fa8;
+  stroke: #9cc3ef;
+}
+.lb-wiper {
+  fill: none;
+  stroke: #e8edf2;
+  stroke-width: 2.5;
+}
+.lb-ldr {
+  fill: #2f2a20;
+  stroke: #c9a24c;
+  stroke-width: 2;
+}
+.lb-zig {
+  fill: none;
+  stroke: #e0b04a;
+  stroke-width: 2.5;
+}
+.lb-light {
+  fill: none;
+  stroke: #ffe28a;
+  stroke-width: 2.5;
+}
+.lb-diode {
+  stroke: #cfd8e1;
+  stroke-width: 2;
+}
+.lb-bar {
+  stroke: #e8edf2;
+  stroke-width: 4;
+}
+.lb-rays {
+  fill: none;
+  stroke: #9aa7b4;
+  stroke-width: 2;
+}
+.lb-contact {
+  fill: #cfd8e1;
+}
+.lb-lever {
+  stroke: #e8edf2;
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.lb-pulse {
+  fill: none;
+  stroke: #ffd60a;
+  stroke-width: 2;
+}
+.lb-motor {
+  fill: #2a3038;
+  stroke: #9aa7b4;
+  stroke-width: 2.5;
+}
+.lb-rotor {
+  stroke: #5f6b78;
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+.lb-m {
+  fill: #e8edf2;
+  font-size: 17px;
+  font-weight: 800;
+}
+.lb-jam {
+  stroke: #ff9f0a;
+  stroke-width: 3;
+}
+.lb-plate {
+  fill: none;
+  stroke: #e8edf2;
+  stroke-width: 4;
+}
+.lb-charge {
+  fill: #5ac8fa;
+}
+.lb-fuse {
+  fill: #c9e4f055;
+  stroke: #cfd8e1;
+  stroke-width: 2;
+}
+.lb-fusewire {
+  stroke: #d8dde3;
+  stroke-width: 2;
+}
+.lb-cell {
+  fill: #2a3038;
+  stroke: #5f6b78;
+}
+.lb-plus {
+  stroke: #ff453a;
+  stroke-width: 5;
+}
+.lb-minus {
+  stroke: #e8edf2;
+  stroke-width: 5;
+}
+.lb-supply {
+  fill: #1b1f24;
+  stroke: #5f6b78;
+  stroke-width: 2;
+}
+.lb-supplytext {
+  fill: #7ff0a0;
+  font-family: var(--lb-mono);
+  font-size: 13px;
+  font-weight: 700;
+}
+.lb-short {
+  fill: none;
+  stroke: #ff9f0a;
+  stroke-width: 3;
+}
+.lb-hot {
+  fill: #ff9f5a;
+  font-size: 13px;
+  font-weight: 800;
+}
+.lb-char path {
+  fill: none;
+  stroke: #ff6a3d;
+  stroke-width: 3;
+}
+.lb-char text {
+  fill: #ff6a3d;
+  font-size: 13px;
+  font-weight: 800;
+}
+.lb-body.burnt .lb-resistor,
+.lb-body.burnt .lb-diode,
+.lb-body.burnt .lb-motor,
+.lb-body.burnt .lb-fuse,
+.lb-body.burnt .lb-ldr {
+  fill: #1a1a1a;
+  stroke: #444;
+}
+.lb-smoke circle {
+  fill: #9aa3ad;
+  opacity: 0.55;
+  animation: lb-puff 1.6s ease-out infinite;
+}
+.lb-smoke circle:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.lb-smoke circle:nth-child(3) {
+  animation-delay: 1s;
+}
+.lb-smoke.still circle {
+  animation: none;
+}
+@keyframes lb-puff {
+  from {
+    transform: translateY(6px) scale(0.6);
+    opacity: 0.7;
+  }
+  to {
+    transform: translateY(-26px) scale(1.5);
+    opacity: 0;
+  }
+}
+.lb-meter rect {
+  fill: #e8b923;
+  stroke: #8c6d0a;
+  stroke-width: 2;
+}
+.lb-meter rect.screen {
+  fill: #b9c7a4;
+  stroke: #445038;
+}
+.lb-meter .value {
+  fill: #1d2416;
+  font-family: var(--lb-mono);
+  font-size: 22px;
+  font-weight: 700;
+}
+.lb-meter .mode {
+  fill: #3a2e05;
+  font-size: 13px;
+  font-weight: 700;
+}
+.lb-probe path {
+  fill: none;
+  stroke-width: 3.5;
+}
+.lb-probe.red path {
+  stroke: #d0342c;
+}
+.lb-probe.black path {
+  stroke: #0a0a0a;
+}
+.lb-probe .hit {
+  fill: transparent;
+  cursor: grab;
+}
+.lb-probe .tip {
+  stroke: #fff;
+  stroke-width: 2.5;
+  pointer-events: none;
+}
+.lb-probe.red .tip {
+  fill: #d0342c;
+}
+.lb-probe.black .tip {
+  fill: #111;
+}
+.lb-stage.dragging,
+.lb-stage.dragging .hit {
+  cursor: grabbing;
+}
+.lb-meterbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.lb-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 3px;
+  background: #0f1317;
+  border-radius: 12px;
+}
+.lb-switch button {
+  border: 0;
+  background: transparent;
+}
+.lb-switch button[aria-pressed="true"] {
+  background: #e8b923;
+  color: #1d1600;
+  font-weight: 700;
+}
+.lb-probeselect,
+.lb-field {
+  display: grid;
+  gap: 3px;
+  font-size: 13px;
+  color: var(--lb-dim);
+}
+.lb-probeselect select,
+.lb-field select {
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid var(--lb-line);
+  background: var(--lb-panel);
+  color: var(--lb-ink);
+  font: inherit;
+  font-size: 15px;
+  padding: 0 10px;
+}
+.lb-probeselect.red span::before,
+.lb-probeselect.black span::before {
+  content: "";
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: #d0342c;
+}
+.lb-probeselect.black span::before {
+  background: #111;
+  border: 1px solid #888;
+}
+.lb-reading {
+  margin-left: auto;
+  font-family: var(--lb-mono);
+  font-size: 24px;
+  font-weight: 700;
+  display: grid;
+  text-align: right;
+}
+.lb-reading small {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--lb-dim);
+  max-width: 26ch;
+}
+.lb-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--lb-dim);
+  flex-wrap: wrap;
+}
+.lb-legend .bar {
+  width: 90px;
+  height: 8px;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgb(70, 104, 160),
+    rgb(214, 170, 52),
+    rgb(255, 78, 58)
+  );
+}
+.lb-legend .grow {
+  flex: 0;
+}
+.lb-legend .dotkey {
+  margin-left: auto;
+}
+.lb-panel {
+  background: var(--lb-panel);
+  border: 1px solid var(--lb-line);
+  border-radius: 12px;
+  padding: 12px;
+  display: grid;
+  gap: 10px;
+}
+.lb-readings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin: 0;
+}
+.lb-readings dt {
+  font-size: 13px;
+  color: var(--lb-dim);
+}
+.lb-readings dd {
+  margin: 0;
+  font-family: var(--lb-mono);
+  font-size: 20px;
+  font-weight: 700;
+}
+.lb-readings dd.hot {
+  color: #ff8a5a;
+}
+.lb-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.lb-field.wide {
+  flex: 1 1 220px;
+}
+.lb-field input[type="range"] {
+  width: 100%;
+  min-height: 44px;
+  accent-color: #e8b923;
+}
+.lb-field b {
+  color: var(--lb-ink);
+  font-family: var(--lb-mono);
+}
+.lb-action.subtle {
+  background: transparent;
+  color: var(--lb-dim);
+}
+.lb-note {
+  margin: 0;
+  font-size: 14px;
+  color: var(--lb-dim);
+}
+@media (prefers-reduced-motion: reduce) {
+  .lb-smoke circle {
+    animation: none;
+  }
+}
+
+/* Names under parts and the symbol key */
+.livebench .lb-name {
+  fill: var(--lb-dim);
+  font-size: 13px;
+  font-weight: 550;
+  letter-spacing: 0.01em;
+}
+.lb-means {
+  margin: 0 0 10px;
+  color: var(--lb-dim);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.lb-key {
+  margin-top: 10px;
+  border-top: 1px solid var(--lb-line);
+  padding-top: 6px;
+}
+.lb-key summary {
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  color: var(--lb-ink);
+}
+.lb-key ul {
+  list-style: none;
+  margin: 6px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 6px;
+}
+.lb-keyrow {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  width: 100%;
+  text-align: left;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--lb-panel);
+  border: 1px solid var(--lb-line);
+  color: var(--lb-ink);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.4;
+  justify-content: flex-start;
+}
+button.lb-keyrow:hover {
+  border-color: #5a6675;
+}
+.lb-keyrow span {
+  display: grid;
+  gap: 2px;
+}
+.lb-keyrow small {
+  color: var(--lb-dim);
+  font-size: 13px;
+  display: block;
+}
+.livebench svg.lb-keyicon {
+  width: 64px;
+  height: 52px;
+  flex: none;
+  margin: 0;
+  max-height: none;
+}
+.lb-keywire {
+  stroke: #8794a3;
+  stroke-width: 4;
+  fill: none;
+}
+.lb-keywire.flow {
+  stroke: #f4f6ff;
+  stroke-width: 5;
+}
+.lb-keyarrow {
+  stroke: #ffe9a8;
+  stroke-width: 3;
+  fill: none;
+}
+.lb-crack {
+  stroke: #111;
+  stroke-width: 2.5;
+  fill: none;
+}
+.lb-mosfet,
+.lb-coilbox {
+  fill: #20262e;
+  stroke: #8794a3;
+  stroke-width: 2;
+}
+.lb-channel {
+  stroke: #4a5563;
+  stroke-width: 4;
+  stroke-dasharray: 4 5;
+}
+.lb-channel.open {
+  stroke: #ffd36a;
+  stroke-dasharray: none;
+}
+.lb-gate {
+  stroke: #c7d0da;
+  stroke-width: 3;
+}
+.lb-coil {
+  fill: none;
+  stroke: #e0a43a;
+  stroke-width: 3;
+}
+.lb-link {
+  stroke: #8794a3;
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+  fill: none;
+}
+.lb-board {
+  fill: #1f5a3a;
+  stroke: #5fae7f;
+  stroke-width: 2;
+}
+.lb-chip {
+  fill: #15181c;
+}
+.lb-pin {
+  stroke: #c9cfd6;
+  stroke-width: 2;
+}
+
+.lb-pointnames text {
+  paint-order: stroke;
+  stroke: var(--lb-bg);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+}

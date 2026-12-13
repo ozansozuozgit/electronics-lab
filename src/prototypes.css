@@ -1,0 +1,298 @@
+.projects {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.projectLink {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  margin-top: 17px;
+}
+.projectActions,
+.projectTop,
+.titleline,
+.partline {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.projectActions {
+  margin-bottom: 24px;
+}
+.projectActions select {
+  max-width: 30%;
+  font-weight: 550;
+}
+.projectActions .link {
+  margin-left: auto;
+}
+.projectTop,
+.partline {
+  justify-content: space-between;
+}
+.projectTop p {
+  margin: 4px 0;
+}
+.projectTop > div {
+  min-width: 0;
+  max-width: 100%;
+}
+.milestones,
+.prototypeGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+.milestones button {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  padding: 13px;
+  text-align: left;
+  justify-content: flex-start;
+}
+.milestones .here {
+  color: var(--accent-strong);
+  background: var(--accent-line);
+  border-color: var(--muted);
+}
+.milestones span {
+  display: grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-size: 12px;
+  background: var(--surface-2);
+}
+.milestones .here span {
+  background: var(--accent-strong);
+  color: var(--on-accent);
+}
+.prototypeGrid {
+  grid-template-columns: minmax(0, 1.18fr) minmax(330px, 1fr);
+  gap: 20px;
+  align-items: start;
+  margin: 20px 0;
+}
+.prototypeGrid h2 {
+  margin: 0;
+}
+.titleline span {
+  color: var(--muted);
+}
+.titleline + small {
+  margin: 5px 0 14px;
+}
+.prototypeGrid .wiring {
+  margin-bottom: 12px;
+}
+.prototypeGrid .wiring + small {
+  margin: 10px 0;
+}
+.starter h2 {
+  font-size: 32px;
+  margin-top: 12px;
+}
+.starter > div:first-child {
+  padding: clamp(5px, 2.5vw, 34px);
+}
+.evidence .row {
+  margin-bottom: 17px;
+  flex-wrap: wrap;
+}
+.evidence .row input {
+  width: 90px;
+}
+.evidence p,
+.compareRow p {
+  margin: 4px 0 13px;
+}
+.evidence h3 {
+  margin: 22px 0 8px;
+}
+.accent,
+.readings td:last-child {
+  color: var(--accent-strong);
+  font-weight: 650;
+}
+.readings {
+  background: var(--accent-soft);
+  border-radius: 12px;
+  margin: 14px 0;
+}
+.readings :is(td, th) {
+  padding: 11px 10px;
+  text-align: right;
+  white-space: normal;
+  font-variant-numeric: tabular-nums;
+}
+.readings :is(td, th):first-child {
+  text-align: left;
+}
+.readings td.warning {
+  color: var(--warn);
+}
+.compareRow,
+.partline,
+.photoLabel {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.compareRow small {
+  margin: 5px 0;
+}
+.projects .wide,
+.prototypePhoto {
+  width: 100%;
+  margin-top: 12px;
+  border-radius: 10px;
+}
+.photoLabel {
+  margin-top: 14px;
+}
+.photoLabel svg {
+  vertical-align: middle;
+  margin-right: 8px;
+}
+.evidence details {
+  margin: 13px 0;
+}
+.evidence select {
+  width: 100%;
+  margin-bottom: 12px;
+}
+.projects summary {
+  cursor: pointer;
+}
+@media (max-width: 1000px) {
+  .prototypeGrid {
+    gap: 12px;
+  }
+  .prototypeGrid .pad {
+    padding: 16px;
+  }
+  .projectActions select {
+    max-width: 42%;
+  }
+}
+@media (max-width: 780px) {
+  .prototypeGrid {
+    grid-template-columns: 100%;
+  }
+  .milestones {
+    gap: 5px;
+  }
+  .milestones button {
+    display: block;
+    font-size: 12px;
+    padding: 8px;
+  }
+  .milestones span {
+    margin-bottom: 6px;
+  }
+  .projectActions select {
+    max-width: 100%;
+    width: 100%;
+  }
+  .projectTop .primary {
+    width: 100%;
+  }
+  .projectActions {
+    margin-bottom: 14px;
+  }
+  header .save {
+    display: flex;
+    font-size: 11px;
+    gap: 3px;
+    margin: 0;
+  }
+}
+@media (max-width: 470px) {
+  header .save {
+    font-size: 0;
+  }
+  header .save svg:not(.circuit) {
+    width: 17px;
+    height: 17px;
+  }
+  header .save[title="Saved"] {
+    color: var(--accent-strong);
+  }
+}
+.compareLink {
+  margin-bottom: 14px;
+}
+.projectTop > div:last-child {
+  display: grid;
+  gap: 5px;
+  justify-items: start;
+}
+.projectTop > div:last-child small {
+  max-width: 29ch;
+}
+.projectTop > div:first-child {
+  flex: 1 1 300px;
+}
+.photoLabel {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  color: var(--accent-strong);
+  cursor: pointer;
+  position: relative;
+  min-height: 44px;
+}
+.photoLabel input {
+  position: absolute;
+  inset: 0;
+  margin: 0 !important;
+  opacity: 0;
+  cursor: pointer;
+}
+.photoLabel:focus-within {
+  outline: 2px solid var(--accent);
+}
+@media (max-width: 780px) {
+  .projectTop > div:last-child {
+    width: 100%;
+  }
+  .projectTop > div:last-child small {
+    max-width: 100%;
+  }
+}
+.partGuide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr));
+  gap: 22px;
+}
+.partGuide > div {
+  border-top: 1px solid var(--line);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.partGuide p {
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 10px 0 12px;
+}
+.partGuide button:first-child {
+  font-size: 16px;
+  color: var(--text);
+}
+.partGuide .link {
+  margin-top: auto;
+}
+.partGuide img,
+.partMark.circuit {
+  width: 65px;
+  height: 48px;
+  object-fit: cover;
+  background: var(--surface-2);
+  border-radius: 9px;
+  margin: 0;
+}
