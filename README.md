@@ -88,3 +88,7 @@ This is a learning tool, not a safety authority. Keep to low-voltage DC on the b
 ## Credits
 
 Simulations open in [Falstad's circuit simulator](https://www.falstad.com/circuit/) and [Wokwi](https://wokwi.com/). Demo videos belong to their creators and play from YouTube. The tutor uses the [Claude API](https://docs.claude.com/).
+
+## License
+
+[MIT](LICENSE). Demo videos, Falstad and Wokwi are not covered: they belong to their owners.
